@@ -10,7 +10,9 @@ import {
   AppointmentEnquiryResult,
 } from '../types';
 
-const API_BASE = '/api/v1';
+// API Base URL - relative '/api/v1' by default for Vercel unified routing or Vite proxy,
+// with optional override via environment variable for custom domains / standalone deployments.
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || '').replace(/\/$/, '') + '/api/v1';
 
 async function fetchJson<T>(endpoint: string, options?: RequestInit): Promise<T> {
   const url = `${API_BASE}${endpoint}`;

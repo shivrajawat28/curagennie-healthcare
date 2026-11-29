@@ -36,12 +36,15 @@ app = FastAPI(
     version=settings.app_version,
     description="Voice-First AI Healthcare Assistant for India (Zero-key out-of-the-box support)",
     lifespan=lifespan,
+    docs_url="/api/docs",
+    openapi_url="/api/openapi.json",
 )
 
 # CORS Middleware configuration
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -63,11 +66,13 @@ app.include_router(voice_agent.router, prefix=api_prefix)
 
 
 @app.get("/")
+@app.get("/api")
+@app.get("/api/")
 def root():
     return {
         "app": settings.app_name,
         "version": settings.app_version,
         "tagline": "Your health deserves to be heard.",
-        "docs_url": "/docs",
+        "docs_url": "/api/docs",
         "health_check": f"{api_prefix}/health",
     }

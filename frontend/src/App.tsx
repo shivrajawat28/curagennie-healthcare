@@ -38,7 +38,7 @@ export const App: React.FC = () => {
     } catch (err: any) {
       console.warn('Backend not yet reachable or returned error:', err);
       setError(
-        err.message || 'Unable to connect to CuraGennie backend. Ensure server is running on port 8001.'
+        err.message || 'Unable to connect to CuraGennie backend. Ensure the backend service is running.'
       );
       setIsBackendHealthy(false);
     } finally {

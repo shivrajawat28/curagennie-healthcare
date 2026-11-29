@@ -1,5 +1,6 @@
 """Application configuration management with Pydantic Settings."""
 
+import os
 from typing import List
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -14,7 +15,11 @@ class Settings(BaseSettings):
     port: int = 8001
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000"
     
-    database_url: str = "sqlite:///./curagennie.db"
+    database_url: str = (
+        "sqlite:////tmp/curagennie.db"
+        if os.environ.get("VERCEL")
+        else "sqlite:///./curagennie.db"
+    )
     
     # Optional external AI providers (none required for core functionality)
     gemini_api_key: str = ""
@@ -36,3 +41,4 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
